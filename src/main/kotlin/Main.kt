@@ -54,13 +54,28 @@ fun main() {
                 println("То есть - элемент 1,2 равен элементу 2,1. Элемент 1,3 равен элементу 3,1 и т.д.")
                 var rowsAndCols = 5
 
-                val matrix = arrayOf(
+                /*val matrix = arrayOf(
                     arrayOf(5, 9, 6, 7, 2),
                     arrayOf(9, 8, 4, 5, 3),
                     arrayOf(6, 4, 3, 8, 7),
                     arrayOf(7, 5, 8, 4, 8),
                     arrayOf(2, 3, 7, 8, 1)
-                )
+                )*/
+
+                var matrix = Array(rowsAndCols) { Array(rowsAndCols) {0} }
+
+                println()
+                println("Заполните массив 5х5:")
+                for(i in 0 until rowsAndCols)
+                {
+                    for(j in 0 until rowsAndCols)
+                    {
+                        print("a[${i + 1}][${j + 1}]=")
+                        matrix[i][j] = readln().toInt()
+                    }
+                    println()
+                }
+
 
 
                 for(i in 0 until rowsAndCols)
@@ -115,7 +130,7 @@ fun main() {
 
                 val charToNumber = mutableMapOf<Char, Int>()
                 val numberToChar = mutableMapOf<Int, Char>()
-                var result = ""
+
 
                 for (i in alphabet.indices) {
                     val char = alphabet[i]
@@ -128,6 +143,7 @@ fun main() {
                 println()
                 while (true)
                 {
+                    var result = ""
                     print("Введите 1, если хотите зашифровать текст. Введите 2, если хотите расшифровать текст. 0 для выхода из приложения: ")
                     val chose = readln()
                     when(chose)
@@ -297,6 +313,11 @@ fun main() {
             }
             0 -> {
                 break
+            }
+            else ->
+            {
+                println("Ошибка ввода. Попробуйте еще раз!")
+                println()
             }
         }
     }
